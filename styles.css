@@ -1,0 +1,99 @@
+/* =========================================
+   ESTILOS BASE Y TARJETAS
+   ========================================= */
+.match-card {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%);
+    backdrop-blur: 5px;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.match-card:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.group-header { 
+    @apply flex items-center gap-4 mb-6; 
+}
+.group-header h2 { 
+    @apply text-xl font-black text-emerald-500 whitespace-nowrap; 
+}
+.group-header .line { 
+    @apply w-full h-[1px] bg-slate-800; 
+}
+
+/* Ajustes para banderas de Flag-Icons */
+.fi {
+    @apply rounded shadow-sm;
+    width: 2.5rem;
+    line-height: 1.8rem;
+}
+
+/* =========================================
+   DISEÑO AVANZADO DE BOTONES DE PRONÓSTICO
+   ========================================= */
+.btn-predict {
+    @apply flex flex-row items-center justify-center gap-2 flex-1 py-3 px-6 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-300 relative overflow-hidden;
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+    border: 2px solid rgba(51, 65, 85, 0.6);
+    color: #94a3b8;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-predict i {
+    @apply text-lg sm:text-xl transition-transform duration-300;
+}
+
+/* Hover genérico (cuando no está activo) */
+.btn-predict:hover:not(.active) {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, rgba(51, 65, 85, 0.8), rgba(30, 41, 59, 1));
+    border-color: rgba(100, 116, 139, 0.8);
+    color: #f8fafc;
+    box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.4);
+}
+
+.btn-predict:active {
+    transform: scale(0.95) !important;
+}
+
+/* Animaciones de estado activo base */
+.btn-predict.active {
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+.btn-predict.active i {
+    transform: scale(1.25);
+    margin-bottom: 2px;
+}
+
+/* --- TEMA LOCAL (AZUL) --- */
+.btn-local.active {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(2, 132, 199, 0.4));
+    border-color: #0ea5e9;
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.3), inset 0 0 10px rgba(14, 165, 233, 0.2);
+    text-shadow: 0 0 8px rgba(14, 165, 233, 0.6);
+}
+.btn-local.active i { color: #38bdf8; filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.8)); }
+
+/* --- TEMA EMPATE (ÁMBAR) --- */
+.btn-draw.active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.4));
+    border-color: #f59e0b;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3), inset 0 0 10px rgba(245, 158, 11, 0.2);
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+.btn-draw.active i { color: #fbbf24; filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.8)); }
+
+/* --- TEMA VISITA (VERDE) --- */
+.btn-away.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.4));
+    border-color: #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), inset 0 0 10px rgba(16, 185, 129, 0.2);
+    text-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+.btn-away.active i { color: #34d399; filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.8)); }
