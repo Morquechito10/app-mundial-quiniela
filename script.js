@@ -115,9 +115,9 @@ const app = (() => {
                                 <span class="fi fi-${match.home[1]} text-4xl"></span>
                                 <span class="text-sm font-bold text-slate-200 text-center">${match.home[0]}</span>
                             </div>
-                            <button onclick="app.setPred('${match.id}', 'LOCAL', this)" class="btn-predict btn-local ${pred === 'LOCAL' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all max-w-full sm:max-w-xs">
+                            <button onclick="app.setPred('${match.id}', 'LOCAL', this)" class="btn-predict btn-local ${pred === 'LOCAL' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all w-full max-w-xs">
                                 <i class="fa-solid fa-house"></i>
-                                <span>Local</span>
+                                <span>Gana ${match.home[0]}</span>
                             </button>
                         </div>
                         <div class="flex items-center justify-center text-slate-700 font-black italic text-sm md:text-base">
@@ -128,9 +128,9 @@ const app = (() => {
                                 <span class="fi fi-${match.away[1]} text-4xl"></span>
                                 <span class="text-sm font-bold text-slate-200 text-center">${match.away[0]}</span>
                             </div>
-                            <button onclick="app.setPred('${match.id}', 'VISITANTE', this)" class="btn-predict btn-away ${pred === 'VISITANTE' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all max-w-full sm:max-w-xs">
+                            <button onclick="app.setPred('${match.id}', 'VISITANTE', this)" class="btn-predict btn-away ${pred === 'VISITANTE' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all w-full max-w-xs">
                                 <i class="fa-solid fa-plane"></i>
-                                <span>Visita</span>
+                                <span>Gana ${match.away[0]}</span>
                             </button>
                         </div>
                     </div>
