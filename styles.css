@@ -35,13 +35,16 @@
    DISEÑO AVANZADO DE BOTONES DE PRONÓSTICO
    ========================================= */
 .btn-predict {
-    @apply flex flex-row items-center justify-center gap-2 flex-1 py-3 px-6 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-300 relative overflow-hidden;
+    @apply flex flex-col sm:flex-row items-center justify-center gap-2 py-3 px-4 sm:px-6 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-300 relative overflow-hidden;
     background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
     border: 2px solid rgba(51, 65, 85, 0.6);
     color: #94a3b8;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .btn-predict i {
