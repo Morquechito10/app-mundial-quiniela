@@ -109,39 +109,37 @@ const app = (() => {
                         <i class="fa-regular fa-calendar-check mr-1"></i> ${match.info}
                     </div>
                     
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="flex flex-col items-center gap-2 flex-1">
-                            <span class="fi fi-${match.home[1]} text-4xl"></span>
-                            <span class="text-sm font-bold text-slate-200 text-center">${match.home[0]}</span>
-                        </div>
-                        
-                        <div class="px-4 text-slate-700 font-black italic">VS</div>
-                        
-                        <div class="flex flex-col items-center gap-2 flex-1">
-                            <span class="fi fi-${match.away[1]} text-4xl"></span>
-                            <span class="text-sm font-bold text-slate-200 text-center">${match.away[0]}</span>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
-                        <div class="w-full sm:w-auto min-w-0 flex justify-center">
-                            <button onclick="app.setPred('${match.id}', 'LOCAL', this)" class="btn-predict btn-local ${pred === 'LOCAL' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                    <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 mb-6">
+                        <div class="flex flex-col items-center gap-4">
+                            <div class="flex flex-col items-center gap-2">
+                                <span class="fi fi-${match.home[1]} text-4xl"></span>
+                                <span class="text-sm font-bold text-slate-200 text-center">${match.home[0]}</span>
+                            </div>
+                            <button onclick="app.setPred('${match.id}', 'LOCAL', this)" class="btn-predict btn-local ${pred === 'LOCAL' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all max-w-full sm:max-w-xs">
                                 <i class="fa-solid fa-house"></i>
                                 <span>Local</span>
                             </button>
                         </div>
-                        <div class="w-full sm:w-auto min-w-0 flex justify-center">
-                            <button onclick="app.setPred('${match.id}', 'EMPATE', this)" class="btn-predict btn-draw ${pred === 'EMPATE' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
-                                <i class="fa-solid fa-handshake"></i>
-                                <span>Empate</span>
-                            </button>
+                        <div class="flex items-center justify-center text-slate-700 font-black italic text-sm md:text-base">
+                            VS
                         </div>
-                        <div class="w-full sm:w-auto min-w-0 flex justify-center">
-                            <button onclick="app.setPred('${match.id}', 'VISITANTE', this)" class="btn-predict btn-away ${pred === 'VISITANTE' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                        <div class="flex flex-col items-center gap-4">
+                            <div class="flex flex-col items-center gap-2">
+                                <span class="fi fi-${match.away[1]} text-4xl"></span>
+                                <span class="text-sm font-bold text-slate-200 text-center">${match.away[0]}</span>
+                            </div>
+                            <button onclick="app.setPred('${match.id}', 'VISITANTE', this)" class="btn-predict btn-away ${pred === 'VISITANTE' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all max-w-full sm:max-w-xs">
                                 <i class="fa-solid fa-plane"></i>
                                 <span>Visita</span>
                             </button>
                         </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button onclick="app.setPred('${match.id}', 'EMPATE', this)" class="btn-predict btn-draw ${pred === 'EMPATE' ? 'active' : ''} bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all w-full sm:w-auto max-w-full sm:max-w-xs">
+                            <i class="fa-solid fa-handshake"></i>
+                            <span>Empate</span>
+                        </button>
                     </div>
                 </div>
             `;
